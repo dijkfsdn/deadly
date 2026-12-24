@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>DEADLY — Your identity. Your space.</title>
+  <meta name="description" content="DEADLY is a monochrome identity platform. One profile for your links, your soundtrack, your atmosphere and everything in between.">
+  <meta property="og:title" content="DEADLY — Your identity. Your space.">
+  <meta property="og:description" content="One page for everything you are. Claim your handle on DEADLY.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <div id="boot" class="boot" role="status" aria-live="polite" aria-label="Loading DEADLY">
+    <div class="boot-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M16 1.5v7M16 23.5v7M1.5 16h7M23.5 16h7" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M16 8.5l7.5 7.5-7.5 7.5L8.5 16z" fill="currentColor"/>
+        <circle cx="16" cy="16" r="2" fill="#000"/>
+      </svg>
+    </div>
+    <div class="boot-word">DEADLY</div>
+    <div class="boot-line"><span></span></div>
+    <div class="boot-note">ENTERING THE DARK</div>
+  </div>
+
+  <div id="app" class="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>DEADLY</h1>
+      <p>DEADLY needs JavaScript to open profiles, the dashboard and the music player. Enable JavaScript and reload.</p>
+    </div>
+  </noscript>
+</body>
+</html>

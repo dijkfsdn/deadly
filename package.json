@@ -1,0 +1,15 @@
+{
+  "name": "deadly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DEADLY — a monochrome identity platform. Your identity. Your space.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "generate:audio": "node scripts/generate-audio.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
