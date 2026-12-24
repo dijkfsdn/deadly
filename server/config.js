@@ -13,7 +13,7 @@ export const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 
 const parsedPort = Number(process.env.PORT);
 export const PORT = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort < 65536 ? parsedPort : 3000;
-export const HOST = '0.0.0.0';
+export const HOST = process.env.HOST || '0.0.0.0';
 export const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 export const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 
@@ -35,7 +35,7 @@ export const RESERVED_USERNAMES = new Set([
 export const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export const FONTS = ['grotesk', 'serif', 'mono', 'display'];
+export const FONTS = ['grotesk', 'serif', 'mono', 'display', 'inter', 'playfair', 'anton'];
 export const LAYOUTS = ['spotlight', 'editorial', 'split', 'minimal'];
 export const ANIMATIONS = ['rise', 'fade', 'blur', 'none'];
 export const CURSORS = ['default', 'dot', 'ring', 'crosshair'];
