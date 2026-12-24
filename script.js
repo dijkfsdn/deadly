@@ -72,6 +72,47 @@ const FONT_OPTIONS = [
   { value: 'serif', name: 'Editorial', sub: 'Quiet & expressive', sample: 'Aa', cls: 'sample-serif' },
   { value: 'mono', name: 'Technical', sub: 'Sharp & coded', sample: 'Aa', cls: 'sample-mono' },
   { value: 'display', name: 'Condensed', sub: 'Loud & tall', sample: 'Aa', cls: 'sample-display' },
+  { value: 'inter', name: 'Clean', sub: 'Neutral & calm', sample: 'Aa', cls: 'sample-inter' },
+  { value: 'playfair', name: 'Classic', sub: 'Elegant & warm', sample: 'Aa', cls: 'sample-playfair' },
+  { value: 'anton', name: 'Impact', sub: 'Heavy & loud', sample: 'Aa', cls: 'sample-anton' },
+];
+const THEME_OPTIONS = [
+  {
+    value: 'noir',
+    name: 'Noir',
+    sub: 'Clean · Spotlight · Rise',
+    theme: { font: 'grotesk', layout: 'spotlight', animation: 'rise', accent: '#ffffff', surface: '#0a0a0a', blur: 10, glow: 30, panelOpacity: 0.6, grain: true },
+  },
+  {
+    value: 'magazine',
+    name: 'Magazine',
+    sub: 'Classic · Editorial · Fade',
+    theme: { font: 'playfair', layout: 'editorial', animation: 'fade', accent: '#ededed', surface: '#121212', blur: 14, glow: 20, panelOpacity: 0.7, grain: true },
+  },
+  {
+    value: 'brutal',
+    name: 'Brutal',
+    sub: 'Impact · Split · Blur in',
+    theme: { font: 'anton', layout: 'split', animation: 'blur', accent: '#ffffff', surface: '#000000', blur: 4, glow: 0, panelOpacity: 0.85, grain: false },
+  },
+  {
+    value: 'terminal',
+    name: 'Terminal',
+    sub: 'Technical · Minimal · None',
+    theme: { font: 'mono', layout: 'minimal', animation: 'none', accent: '#c7c7c7', surface: '#0a0a0a', blur: 0, glow: 10, panelOpacity: 0.8, grain: false },
+  },
+  {
+    value: 'quiet',
+    name: 'Quiet',
+    sub: 'Editorial · Split · Fade',
+    theme: { font: 'serif', layout: 'split', animation: 'fade', accent: '#999999', surface: '#1a1a1a', blur: 18, glow: 16, panelOpacity: 0.55, grain: true },
+  },
+  {
+    value: 'studio',
+    name: 'Studio',
+    sub: 'Clean · Minimal · Rise',
+    theme: { font: 'inter', layout: 'minimal', animation: 'rise', accent: '#ffffff', surface: '#121212', blur: 8, glow: 12, panelOpacity: 0.75, grain: false },
+  },
 ];
 const LAYOUT_OPTIONS = [
   { value: 'spotlight', name: 'Spotlight', sub: 'Centered glass card' },
@@ -200,7 +241,7 @@ function normalizeAppearance(raw) {
     glow: clampNum(a.glow, 0, 60, 30),
     panelOpacity: clampNum(a.panelOpacity, 0.25, 0.9, 0.6),
     grain: a.grain !== false,
-    font: ['grotesk', 'serif', 'mono', 'display'].includes(a.font) ? a.font : 'grotesk',
+    font: ['grotesk', 'serif', 'mono', 'display', 'inter', 'playfair', 'anton'].includes(a.font) ? a.font : 'grotesk',
     layout: ['spotlight', 'editorial', 'split', 'minimal'].includes(a.layout) ? a.layout : 'spotlight',
     animation: ['rise', 'fade', 'blur', 'none'].includes(a.animation) ? a.animation : 'rise',
     cursor: ['default', 'dot', 'ring', 'crosshair'].includes(a.cursor) ? a.cursor : 'default',
@@ -1598,6 +1639,10 @@ function appearanceEditorHTML() {
           </div>
         </div>
       </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2 class="panel-title">Themes</h2><p class="panel-sub">Ready-made presets. One click sets font, layout, motion and light. You can still tune every value above.</p></div><span class="panel-step">04</span></div>
+        <div class="choice-grid cols-3">${THEME_OPTIONS.map((t) => `<button type="button" class="choice choice-card theme-card" data-action="apply-theme" data-theme="${t.value}"><span class="theme-swatch theme-${t.value}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span><span class="choice-name">${t.name}</span><span class="choice-sub">${t.sub}</span></button>`).join('')}</div>
+      </section>
       ${saveBarHTML('Save appearance')}
     </div>
     ${previewPanelHTML('Try a layout or font — the preview reacts immediately. Open the full preview to test the cursor and player.')}
@@ -2189,6 +2234,16 @@ function applyChoice(path, value) {
   schedulePreviewUpdate();
 }
 
+async function applyTheme(name) {
+  if (!state.user || !state.draft) return;
+  const preset = THEME_OPTIONS.find((t) => t.value === name);
+  if (!preset) return;
+  state.draft.appearance = normalizeAppearance({ ...state.draft.appearance, ...preset.theme });
+  markDirty();
+  await rerenderDashboard({ keepScroll: true });
+  toast(`Theme "${preset.name}" applied. Save to publish it.`, 'success');
+}
+
 function normalizeUserUrl(raw) {
   const s = String(raw || '').trim();
   if (!s) return '';
@@ -2358,6 +2413,7 @@ async function handleAction(el, e) {
     case 'logout': requestLogout(); break;
     case 'copy-url': await copyProfileUrl(); break;
     case 'save-draft': await saveDraft(); break;
+    case 'apply-theme': await applyTheme(el.dataset.theme); break;
     case 'reset-draft': requestResetDraft(); break;
     case 'open-preview': openPreviewModal(); break;
     case 'open-delete': openDeleteModal(); break;
