@@ -13,7 +13,7 @@ export const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 
 const parsedPort = Number(process.env.PORT);
 export const PORT = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort < 65536 ? parsedPort : 3000;
-export const HOST = process.env.HOST || '127.0.0.1';
+export const HOST = '0.0.0.0';
 export const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 export const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 
